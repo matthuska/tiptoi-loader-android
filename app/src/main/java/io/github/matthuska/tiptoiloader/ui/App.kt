@@ -162,7 +162,7 @@ fun App(vm: AppViewModel = viewModel()) {
         },
         bottomBar = {
             Column {
-                if (transfers.isNotEmpty()) {
+                if (showTransferStatus(ready, transfers)) {
                     TransferStatusCard(transfers, onOpen = { showTransfers = true }, onUnplug = { showUnplug = true })
                 }
                 if (ready && openDetail == null) {
