@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.roborazzi)
 }
 
 // Release signing, see docs/signing.md. CI decodes the key from the repository secrets and passes
@@ -54,8 +55,13 @@ android {
         compose = true
     }
 
-    // The unit tests read the real catalogue and GME headers saved during Phase 0.
+    // The unit tests read the catalogue excerpt and other data in tools/fixtures.
     sourceSets["test"].resources.directories.add("../tools/fixtures")
+
+    // Screenshot tests render with Robolectric, which needs the app's resources.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 dependencies {
@@ -72,4 +78,12 @@ dependencies {
     implementation(libs.play.services.code.scanner)
 
     testImplementation(libs.junit)
+    // Screenshot tests: see docs/DEVELOPMENT.md.
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    // An empty activity for compose tests; only in debug builds.
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

@@ -12,8 +12,9 @@ every commit.
 ## Pull requests
 
 - Work on a branch and open a pull request; never push to `main` directly.
-- **UI changes: put a screenshot in the pull request.** If that isn't possible for a change, say so
-  in the description.
+- **UI changes: put a screenshot in the pull request.** Record them with
+  `pixi run ./gradlew recordRoborazziDebug --tests '*ScreenshotTest*'` (see `docs/DEVELOPMENT.md`),
+  commit the images and link them in the description. If that isn't possible, say so.
 - Every merge to `main` publishes a signed `build-N` pre-release (`.github/workflows/build.yml`),
   which phones pick up through Obtainium. Signing: `docs/signing.md`.
 
@@ -24,5 +25,6 @@ every commit.
 - Don't copy code from `tt-wizard-core` (GPLv3).
 - Don't commit Ravensburger's files (catalogue copies, `.gme` files, covers). Tests use the small
   excerpt in `tools/fixtures/`.
-- New dependencies beyond AndroidX/Compose, OkHttp and Google's code scanner need the owner's OK.
+- New dependencies beyond AndroidX/Compose, OkHttp, Google's code scanner and the test-only
+  Robolectric and Roborazzi need the owner's OK.
 - The repo is public: keep personal details out of code, docs and commit messages.
