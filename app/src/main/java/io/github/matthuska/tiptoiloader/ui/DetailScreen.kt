@@ -45,6 +45,7 @@ import io.github.matthuska.tiptoiloader.core.ArticleRef
 import io.github.matthuska.tiptoiloader.core.Book
 import io.github.matthuska.tiptoiloader.core.Confidence
 import io.github.matthuska.tiptoiloader.core.Edition
+import io.github.matthuska.tiptoiloader.core.PenBook
 import io.github.matthuska.tiptoiloader.core.PenFileStatus
 import io.github.matthuska.tiptoiloader.core.PenRules
 import java.time.LocalDate
@@ -56,7 +57,13 @@ import java.time.format.FormatStyle
  * app already has. Nothing extra is downloaded for this page apart from the full-size cover.
  */
 @Composable
-fun DetailScreen(detail: BookDetail, vm: AppViewModel, onAdd: (Book) -> Unit, modifier: Modifier = Modifier) {
+fun DetailScreen(
+    detail: BookDetail,
+    onAdd: (Book) -> Unit,
+    onUpdate: (PenBook) -> Unit,
+    onDelete: (PenBook) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val book = detail.book
     val pb = detail.onPen
@@ -88,7 +95,7 @@ fun DetailScreen(detail: BookDetail, vm: AppViewModel, onAdd: (Book) -> Unit, mo
             book?.let { EditionLabel(it.edition, Modifier.padding(top = 4.dp)) }
 
             Spacer(Modifier.height(20.dp))
-            Actions(detail, onAdd = onAdd, onUpdate = { pb?.let(vm::update) }, onDelete = { confirmDelete = true })
+            Actions(detail, onAdd = onAdd, onUpdate = { pb?.let(onUpdate) }, onDelete = { confirmDelete = true })
 
             Spacer(Modifier.height(24.dp))
             SectionHeader(stringResource(R.string.detail_section))
@@ -126,7 +133,7 @@ fun DetailScreen(detail: BookDetail, vm: AppViewModel, onAdd: (Book) -> Unit, mo
         DeleteDialog(
             books = listOf(pb),
             titleOf = { detail.title },
-            onConfirm = { confirmDelete = false; vm.deleteFromPen(pb) },
+            onConfirm = { confirmDelete = false; onDelete(pb) },
             onDismiss = { confirmDelete = false },
         )
     }

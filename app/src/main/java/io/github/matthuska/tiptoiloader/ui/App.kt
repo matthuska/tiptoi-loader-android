@@ -207,7 +207,7 @@ fun App(vm: AppViewModel = viewModel()) {
                     Destination.PEN -> PenScreen(vm, hidden)
                 }
                 if (openDetail != null) {
-                    Surface(Modifier.fillMaxSize()) { DetailScreen(openDetail, vm, onAdd = add) }
+                    Surface(Modifier.fillMaxSize()) { DetailScreen(openDetail, onAdd = add, onUpdate = vm::update, onDelete = vm::deleteFromPen) }
                 }
             }
             else -> ConnectScreen(state, onChoosePen = { vm.pickerIntent()?.let(pickTree::launch) }, modifier = modifier)
