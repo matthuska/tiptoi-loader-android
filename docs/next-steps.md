@@ -56,3 +56,4 @@ All text is in `res/values/strings.xml`. Add `res/values-de/strings.xml`; the ph
 - Delete the merged branches: `phase0-investigation`, `phase1-app`, `next-steps`,
   `material3-polish`, `delete-books`, `covers-scanner`, `ci-signing`.
 - Publish `v0.2.0` once step 1 has found nothing serious.
+- Add a screenshot or two to the README once the screens settle down.
