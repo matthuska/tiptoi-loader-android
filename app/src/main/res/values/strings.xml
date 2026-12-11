@@ -171,4 +171,18 @@
     <string name="notification_downloading">Downloading…</string>
     <string name="notification_copying">Copying to the pen…</string>
     <string name="unofficial_note">Unofficial app. Not affiliated with or endorsed by Ravensburger. tiptoi® is a trademark of Ravensburger.</string>
+
+    <!-- Book detail page -->
+    <string name="detail_back">Back</string>
+    <string name="detail_add">Add to the pen</string>
+    <string name="detail_delete">Delete from the pen</string>
+    <string name="detail_section">Details</string>
+    <string name="detail_on_pen">On the pen</string>
+    <string name="detail_added">Added to the pen</string>
+    <string name="detail_added_value">%1$s (%2$s)</string>
+    <string name="detail_version">Version</string>
+    <string name="detail_article">Article number</string>
+    <string name="detail_article_likely">%1$s (probably)</string>
+    <string name="detail_product_id">tiptoi product ID</string>
+    <string name="detail_file">File name</string>
 </resources>

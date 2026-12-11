@@ -134,6 +134,7 @@ fun PenScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     pb, title = book?.title, edition = book?.edition, index = index, count = known.size,
                     selection = selection, article = pb.match?.let { articles.articleFor(it.fileName) }, onToggle = { vm.toggleSelected(pb.file.name) },
                     onStartSelection = { vm.startSelection(pb.file.name) }, onUpdate = { vm.update(pb) },
+                    onOpen = { vm.openDetail(pb) },
                 )
             }
         }
@@ -147,6 +148,7 @@ fun PenScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     pb, title = null, edition = null, index = index, count = other.size,
                     selection = selection, article = null, onToggle = { vm.toggleSelected(pb.file.name) },
                     onStartSelection = { vm.startSelection(pb.file.name) }, onUpdate = {},
+                    onOpen = { vm.openDetail(pb) },
                 )
             }
         }
@@ -275,20 +277,13 @@ private fun PenBookItem(
     onToggle: () -> Unit,
     onStartSelection: () -> Unit,
     onUpdate: () -> Unit,
+    onOpen: () -> Unit,
 ) {
     val selecting = selection != null
     val selected = selection?.contains(pb.file.name) == true
     val context = LocalContext.current
     val name = title ?: Books.title(pb.file.name.removeSuffix(".gme"))
-    val status = stringResource(
-        when (pb.status) {
-            PenFileStatus.CURRENT -> R.string.status_current
-            PenFileStatus.OUTDATED -> R.string.status_outdated
-            PenFileStatus.UNKNOWN_VARIANT -> R.string.status_unknown_variant
-            PenFileStatus.NOT_IN_CATALOGUE -> R.string.status_not_in_catalogue
-            PenFileStatus.UNREADABLE -> R.string.status_unreadable
-        },
-    )
+    val status = penStatusText(pb.status)
     val size = Formatter.formatShortFileSize(context, pb.file.size)
     val supporting = pb.file.modified?.let {
         val date = DateUtils.getRelativeTimeSpanString(it, System.currentTimeMillis(), DateUtils.DAY_IN_MILLIS).toString()
@@ -297,8 +292,8 @@ private fun PenBookItem(
     val selectedText = stringResource(R.string.state_selected)
     SegmentedListItem(
         selected = selected,
-        // Outside selection mode a tap does nothing; long-press starts selecting.
-        onClick = { if (selecting) onToggle() },
+        // Outside selection mode a tap opens the book's page; long-press starts selecting.
+        onClick = { if (selecting) onToggle() else onOpen() },
         onLongClick = if (selecting) null else onStartSelection,
         onLongClickLabel = stringResource(R.string.delete_long_click),
         shapes = ListItemDefaults.segmentedShapes(index, count),
@@ -340,3 +335,15 @@ private fun PenBookItem(
         Text(name)
     }
 }
+
+/** "Up to date", "Update available", … for a file on the pen. */
+@Composable
+internal fun penStatusText(status: PenFileStatus): String = stringResource(
+    when (status) {
+        PenFileStatus.CURRENT -> R.string.status_current
+        PenFileStatus.OUTDATED -> R.string.status_outdated
+        PenFileStatus.UNKNOWN_VARIANT -> R.string.status_unknown_variant
+        PenFileStatus.NOT_IN_CATALOGUE -> R.string.status_not_in_catalogue
+        PenFileStatus.UNREADABLE -> R.string.status_unreadable
+    },
+)
