@@ -1,17 +1,13 @@
 # Working on tiptoi-loader-android
 
 An unofficial Android app (Kotlin, Jetpack Compose, Material 3 Expressive) that loads tiptoi books
-onto the pen over USB. See `README.md`, `docs/findings.md` for the design and `docs/next-steps.md`
-for the plan.
+onto the pen over USB. Developer documentation: `docs/DEVELOPMENT.md`.
 
 ## Building and checking
 
-- Use pixi for all tools; install nothing system-wide. `pixi run sdk` installs the Android SDK into
-  `.android-sdk/`.
-- Before every commit: `pixi run ./gradlew testDebugUnitTest lintDebug assembleDebug`. Lint should
-  only report `OldTargetApi`.
-- The build is tuned for 2 GB of RAM (`gradle.properties`); keep `GRADLE_OPTS` in `pixi.toml`
-  identical to `org.gradle.jvmargs`.
+Follow [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). In short: use pixi for all tools and install
+nothing system-wide, and run `pixi run ./gradlew testDebugUnitTest lintDebug assembleDebug` before
+every commit.
 
 ## Pull requests
 
