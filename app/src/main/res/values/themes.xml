@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Only shown while the app starts; Compose draws everything else. -->
+    <style name="Theme.TiptoiLoader" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

@@ -1,0 +1,103 @@
+# Pull requests: unit tests and Lint.
+# Pushes to main: also a signed APK, published as a pre-release "build-<N>".
+# Tags v*: also a signed APK, published as a release (a pre-release if the tag has a "-").
+# Signing: docs/signing.md.
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          cache: true
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            .android-sdk
+            .gradle-home/caches
+            .gradle-home/wrapper
+          key: android-${{ hashFiles('scripts/setup-android-sdk.sh', 'gradle/**', '**/*.gradle.kts') }}
+          restore-keys: android-
+
+      - name: Install the Android SDK
+        run: pixi run sdk
+
+      - name: Unit tests and Lint
+        run: pixi run ./gradlew testDebugUnitTest lintDebug
+
+      - name: Decode the signing key
+        if: github.event_name == 'push'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::The KEYSTORE_BASE64 and KEYSTORE_PASSWORD secrets are missing; see docs/signing.md"
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+          # Shows the key's alias and certificate fingerprint; both are public.
+          pixi run keytool -list -keystore "$RUNNER_TEMP/release.p12" -storepass:env KEYSTORE_PASSWORD
+
+      - name: Build the signed APK
+        if: github.event_name == 'push'
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          # The run number keeps every build newer than the last. The offset keeps builds of this
+          # repo newer than those of the earlier private one (up to build 5).
+          export VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            VERSION_NAME="${GITHUB_REF_NAME#v}"
+          else
+            VERSION_NAME="build-$GITHUB_RUN_NUMBER"
+          fi
+          export VERSION_NAME
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
+          pixi run ./gradlew assembleRelease
+          apk="$RUNNER_TEMP/tiptoi-loader-$VERSION_NAME.apk"
+          mv app/build/outputs/apk/release/app-release.apk "$apk"
+          echo "APK=$apk" >> "$GITHUB_ENV"
+          # Refuse to publish an APK signed with a debug key.
+          certs=$(pixi run .android-sdk/build-tools/36.0.0/apksigner verify --print-certs "$apk")
+          echo "$certs"
+          if echo "$certs" | grep -q "Android Debug"; then
+            echo "::error::The APK is signed with a debug key"; exit 1
+          fi
+
+      - name: Remove the decoded key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.p12"
+
+      - name: Publish
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            flags=(--verify-tag)
+            [[ "$GITHUB_REF_NAME" == *-* ]] && flags+=(--prerelease)
+            gh release create "$GITHUB_REF_NAME" "$APK" "${flags[@]}" \
+              --title "tiptoi loader $VERSION_NAME" --generate-notes
+          else
+            gh release create "build-$GITHUB_RUN_NUMBER" "$APK" --target "$GITHUB_SHA" --prerelease \
+              --title "Build $GITHUB_RUN_NUMBER (${GITHUB_SHA::7})" \
+              --notes "Signed build of main at $GITHUB_SHA."
+          fi

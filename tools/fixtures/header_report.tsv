@@ -1,0 +1,322 @@
+csv_id	csv_version	file_name	hdr_id	hdr_date	size	id_ok	date_ok
+150	20190529	CREATE_Kreative_Bildergeschichten	150	20190529	14329941	True	True
+68	20190929	WissenQuizzenFCBayernMuenchen	68	20190929	44005319	True	True
+14999	20190923	WissenManage	14999	20190923	18213	True	True
+162	20220421	Die_Eiskoenigin_Verdrehtes_Wettlaufspiel	162	20220421	5276848	True	True
+160	20200316	Cars-Das_rasante_Rennspiel	160	20200316	5147438	True	True
+60	20141021	Adventskalender Mandelmann	60	20141021	43488904	True	True
+170	20210219	Heute_gehen_wir_einkaufen	170	20210219	23171134	True	True
+176	20221116	Das_Geheimnis_der_Logik_Pyramide	176	20221116	9584391	True	True
+181	20200409	Unterwegs_in_der_Natur	181	20200409	21137789	True	True
+167	20220606	Mitmach-Abenteuer	167	20220606	23937802	True	True
+185	20200930	CREATE_SpieleErfinder	185	20200930	11567747	True	True
+179	20200306	Puzzle_Entdecker_Feuerwehrmann_Sam	179	20200306	3071186	True	True
+173	20221115	Puzzle_Entdecker_Die_Biene_Maja	173	20221115	5230532	True	True
+174	20200227	Puzzle_Entdecker_Baustelle	174	20200227	5335336	True	True
+175	20200228	Puzzle_Entdecker_Zoo	175	20200228	6430816	True	True
+192	20201211	Puzzle_Entdecker_Bauernhof	192	20201211	6208633	True	True
+195	20220506	Puzzle_Entdecker_Paw_Patrol	195	20220506	3273631	True	True
+198	20250207	Unsere_Reise_um_die_Welt	198	20250207	24764215	True	True
+191	20220602	Kunterbuntes_Tanz-Theater	191	20220602	9465966	True	True
+196	20210129	Mein_Wetter	196	20210129	13367879	True	True
+127	20220505	Dschungel-Olympiade	127	20220505	19605987	True	True
+68	20190925	WissenQuizzenDinosaurier	68	20190925	21500034	True	True
+68	20190920	WissenQuizzenPferde	68	20190920	29761394	True	True
+68	20190923	WissenQuizzenKoerper	68	20190923	24219642	True	True
+68	20210113	WissenQuizzenRetterHelfer	68	20210113	27004563	True	True
+68	20210112	WissenQuizzenTierkinder	68	20210112	26890967	True	True
+68	20200217	WissenQuizzenNaturwunder	68	20200217	23909992	True	True
+206	20220516	Zahlen-Hexe	206	20220516	25588704	True	True
+212	20231117	PuzzlefuerkleineEntdecker_Rettungseinsatz	212	20231117	6092460	True	True
+218	20230505	Tief_im_Woerter_Meer	218	20230505	19144700	True	True
+229	20220926	Der_verrueckte_Rechen-Zoo	229	20220926	10017492	True	True
+230	20240508	Der_interaktive_Wissens-Globus	230	20240508	125073936	True	True
+220	20250821	Alle meine Tierkinder	220	20250821	7202753	True	True
+221	20220120	Puzzle_Entdecker_Die_Eiskoenigin	221	20220120	4889129	True	True
+217	20220829	Mein_interaktiver_Junior_Globus_RL	217	20220829	53434573	True	True
+202	20220621	Mein_Wetter_RL	202	20220621	14812880	True	True
+201	20220507	Heute_gehen_wir_einkaufen_RL	201	20220507	23830987	True	True
+246	20220812	Unterwegs in der Natur_RL	246	20220812	21132273	True	True
+247	20240306	Wir spielen Schule_RL	247	20240306	49590429	True	True
+211	20240620	Schatzsuche in der Buchstabenburg_RL	211	20240620	22363477	True	True
+199	20240411	Raetselspass_auf_dem_Bauernhof_RL	199	20240411	18206686	True	True
+216	20220824	Wir lernen die Uhr_RL	216	20220824	38717388	True	True
+200	20220429	Fahrzeuge_in_der_Stadt_RL	200	20220429	12904621	True	True
+207	20220616	Zahlen-Hexe_RL	207	20220616	25613042	True	True
+213	20231120	Puzzle_Entdecker_Rettungseinsatz_RL	213	20231120	6225869	True	True
+236	20220510	Puzzle_Entdecker_Die_Eiskoenigin_RL	236	20220510	5301315	True	True
+232	20220927	Puzzle_Entdecker_Paw_Patrol_RL	232	20220927	3537253	True	True
+215	20220829	Puzzle_Entdecker_Bauernhof_RL	215	20220829	6310294	True	True
+214	20220825	Puzzle_Entdecker_Baustelle_RL	214	20220825	5511615	True	True
+235	20220901	Puzzle_Entdecker_Zoo_RL	235	20220901	6684390	True	True
+233	20220829	Puzzle_Entdecker_Feuerwehrmann_Sam_RL	233	20220829	3395930	True	True
+234	20221115	Puzzle_Entdecker_Die_Biene_Maja_RL	234	20221115	5498307	True	True
+255	20230112	Puzzle_Entdecker_PeppaPig	255	20230112	3516423	True	True
+252	20230215	Quiz_Roboter	252	20230215	35887644	True	True
+251	20230310	Quiz_Dinosaurier	251	20230310	61202867	True	True
+254	20230216	Quiz_Aegypten	254	20230216	61951239	True	True
+253	20230216	Quiz_Naturgewalten	253	20230216	61764214	True	True
+256	20250821	Meine_Farben_und_Formen	256	20250821	7231158	True	True
+258	20221221	Musik_Spass	258	20221221	30885106	True	True
+270	20230726	Tiere_der_Welt	270	20230726	25954533	True	True
+262	20230129	Puzzle_Entdecker_Muellabfuhr	262	20230129	5519282	True	True
+263	20230728	Sicher_durch_den_Strassenverkehr	263	20230728	28923127	True	True
+284	20240221	Quiz_UnterWasser	284	20240221	57923493	True	True
+285	20240221	Quiz_Tierrekorde	285	20240221	57266740	True	True
+282	20250925	Mein_Zuhause	282	20250925	16065995	True	True
+286	20231215	Puzzle_Entdecker_Dinosaurier	286	20231215	6007174	True	True
+300	20241016	PAW_Patrol_Rettungseinsatz	300	20241016	31336364	True	True
+291	20240613	Sprach_Hoernchen	291	20240613	19860026	True	True
+294	20241203	Quiz_Weltraum	294	20241203	42044395	True	True
+298	20241120	SMART_Drachenwald	298	20241120	13066847	True	True
+303	20250313	SMART_Tier-Express	303	20250313	10408107	True	True
+302	20250319	3_erste_Puzzles_Fahrzeuge	302	20250319	5008078	True	True
+301	20250319	3_erste_Puzzles_Bauernhoftiere	301	20250319	5665529	True	True
+308	20250825	Yoga_fuer_Kinder	308	20250825	26849037	True	True
+297	20240416	Liedertafel	297	20240416	2441936	True	True
+315	20260114	Puzzle_Entdecker_Gabbys_Dollhouse	315	20260114	4352424	True	True
+316	20260408	Mein_Lieder-Spiel	316	20260408	5605040	True	True
+317	20260821	SMART_Kronjuwelen	317	20260821	26735899	True	True
+310	20260115	Bluey_Aufraeum_Spass	310	20260115	11305941	True	True
+6	20100408	Englisch-Detektive	6	20100507	11615460	True	False
+7	20110217	Magors Lesezauber	7	20110217	13786665	True	True
+8	20100901	Geheimnis der Zahleninsel	8	20100901	9916434	True	True
+9	20180131	Abenteuer Tierwelt	9	20180131	13016737	True	True
+10	20100825	Reise durch die Jahreszeiten	10	20100825	7992708	True	True
+11	20120516	Globus puzzleball	11	20120516	46540495	True	True
+15	20110126	Puzzle Ritterburg	15	20110126	9533221	True	True
+16	20150305	Puzzle Baustelle	16	20150305	8734456	True	True
+17	20141016	Puzzle Ponyhof	17	20141016	15793704	True	True
+14	20110322	Rekorde im Tierreich	14	20110322	10482529	True	True
+22	20141017	Die geheimnisvolle Maske	22	20141017	37167490	True	True
+26	20141016	In Deutschland unterwegs	26	20141016	30639317	True	True
+27	20141017	Mission im Lesedschungel	27	20141017	25816157	True	True
+28	20141017	Puzzle Kinderarzt	28	20141017	29590440	True	True
+35	20141017	Puzzle Im Zoo	35	20141017	26327390	True	True
+36	20141017	Ratespass auf Reisen	36	20141017	8938903	True	True
+39	20141017	Das versunkene Logikland	39	20141017	20383327	True	True
+46	20141017	Die turbulente Zeitreise	46	20141017	36420746	True	True
+44	20141017	Wettstreit im Hexenwald	44	20141017	14677196	True	True
+43	20141017	Das Tal der Tempel	43	20141017	40780851	True	True
+51	20151020	Puzzle Einsatz	51	20151020	44085492	True	True
+48	20141021	Monsterstarke Musikschule	48	20141021	53929174	True	True
+55	20141021	Der Millionencoup	55	20141021	14506683	True	True
+61	20210611	Dein Koerper und Du	61	20210611	35428393	True	True
+53	20170517	Spielfiguren1	53	20170517	27556935	True	True
+72	20141022	Quer durch Europa	72	20141022	44692209	True	True
+66	20150901	Die internationale Sprachen-Rallye	66	20150901	32613055	True	True
+64	20141105	Der hungrige Zahlenroboter	64	20141105	11175686	True	True
+53	20170517	Spielfiguren_Reiterhof	53	20170517	25311965	True	True
+70	20141120	Advenstkalender Wichtelwald	70	20141120	73237494	True	True
+53	20170517	Spielfiguren_Zoo	53	20170517	34023368	True	True
+88	20160219	Wir spielen Schule	88	20160219	49595675	True	True
+86	20230804	Rund um die Uhr	86	20230804	28588734	True	True
+62	20240620	Schatzsuche in der Buchstabenburg	62	20240620	22022425	True	True
+89	20150817	Adventskalender Weihnachtsbaeckerei	89	20150817	66229603	True	True
+53	20170416	Spielfiguren_Pferde	53	20170416	86532869	True	True
+82	20150820	Tier-Set Falabella	82	20150820	32283731	True	True
+83	20150820	Tier-Set Loewen	83	20150820	27853045	True	True
+81	20150820	Tier-Set Golden Retriever	81	20150820	29327007	True	True
+85	20180124	TierSet_Dinosaurier	85	20180124	35167660	True	True
+84	20150828	TierSet_Tierarzt	84	20150828	63091020	True	True
+68	20190920	WissenQuizzen3	68	20190920	24567555	True	True
+68	20190920	WissenQuizzen2	68	20190920	21085822	True	True
+68	20190920	WissenQuizzen1	68	20190920	18936068	True	True
+68	20190920	WissenQuizzenHunde	68	20190920	27755274	True	True
+68	20201009	WissenQuizzenMusik	68	20201009	30656553	True	True
+98	20160819	Die verrueckte Wettermaschine	98	20160819	56780917	True	True
+99	20161207	Adventskalender Waldweihnacht	99	20161207	40316864	True	True
+91	20190115	Spielwelt Polizei	91	20190115	33997368	True	True
+92	20170908	Spielwelt Feuerwehr	92	20170908	33429793	True	True
+93	20180713	Spielwelt Autorennen	93	20180713	37741323	True	True
+94	20160825	Spielwelt Einkaufszentrum	94	20160825	32087710	True	True
+107	20170830	Spielwelt Krankenhaus	107	20170830	32595989	True	True
+92	20170629	mini Spielwelt Feuerwehr Gefahrguteinsatz	92	20170629	13372253	True	True
+91	20180122	mini Spielwelt Polizei SEK-Einsatz	91	20180122	16343107	True	True
+100	20170315	Alle meine Tiere	100	20170315	15194895	True	True
+106	20210112	Spielwelt Verkehrsschule	106	20210112	31047127	True	True
+104	20170728	Adventskalender_Weihnachtsdorf	104	20170728	51176995	True	True
+112	20220224	Rechenspass mit Taschengeld	112	20220224	19610410	True	True
+109	20170826	Mein_interaktiver_Junior_Globus	109	20170826	53182718	True	True
+118	20170722	Sprichst_Du_Englisch	118	20170722	14178843	True	True
+49	20160721	Der interaktive Globus	49	20160721	45858788	True	True
+970	20180408	Schnellstart-Anleitung	970	20180408	3038524	True	True
+133	20180408	Stickerbogen_Starterset	133	20180408	2828456	True	True
+126	20190225	Raetselspass_auf_dem_Bauernhof	126	20190225	17727835	True	True
+122	20190306	Puzzle_Deutschland	122	20190306	9974622	True	True
+91	20180125	mini_Spielwelt_Polizei_Verkehrspolizei	91	20180125	12640159	True	True
+137	20190215	Duell-der-Superquizzer	137	20190215	69847498	True	True
+132	20190408	Die_Welt_der_Technik	132	20190408	14318220	True	True
+130	20180827	Adventskalender_Weihnachtswerkstatt	130	20180827	56464985	True	True
+120	20180921	CREATE_Sound-Quiz	120	20180921	9407134	True	True
+147	20190823	Wir_lernen_die_Uhr	147	20190823	38572634	True	True
+148	20190225	Fahrzeuge_in_der_Stadt	148	20190225	12299182	True	True
+322	20260226	Briefmarke_SpongeBob	322	20260226	2748785	True	True
+57	20141105	Weltkarte	57	20141105	15312742	True	True
+1	20111024	WWW Bauernhof	1	20111024	19639452	True	True
+3	20141117	WWW Flughafen	3	20141117	24644651	True	True
+4	20210414	WWW Musik	4	20210414	33092723	True	True
+5	20111024	WWW Strassenverkehr	5	20111024	14171775	True	True
+12	20111024	WWW Englisch	12	20111024	38492328	True	True
+2	20160411	WWW Feuerwehr	2	20160411	22715184	True	True
+18	20110615	WWW Piraten	18	20110615	22512784	True	True
+19	20170405	WWW Wald	19	20170405	26092637	True	True
+24	20141117	WWW Stadt	24	20141117	26360265	True	True
+25	20170118	WWW Tiere Afrikas	25	20170118	31446572	True	True
+31	20170705	WWW Ritter	31	20170705	26620902	True	True
+45	20191018	WWW Weltatlas	45	20191018	66089350	True	True
+50	20170413	WWW Fahrzeuge	50	20170413	34359088	True	True
+56	20150105	WWW Pferde und Ponys	56	20150105	36038895	True	True
+65	20161102	WWW Europa	65	20161102	39236746	True	True
+69	20150306	WWW Musik aus aller Welt	69	20150306	40357987	True	True
+67	20141022	WWW Komm mit auf die Baustelle	67	20141022	41073480	True	True
+75	20160801	WWW Eisenbahn	75	20160801	35112951	True	True
+77	20181129	WWW Jahreszeiten	77	20181129	51795785	True	True
+96	20160419	WWW Regenwald	96	20160419	44683775	True	True
+105	20260327	WWW Zoo	105	20260327	47620821	True	True
+121	20190319	Die_Welt_des_Fussballs	121	20190319	45137870	True	True
+159	20201127	WWW_Polizei	159	20201127	45294130	True	True
+171	20200420	Alles_ueber_die_Musik	171	20200420	53535653	True	True
+204	20210529	WWW_Dinosaurier	204	20210529	44077820	True	True
+21	20150428	Leserabe Pony	21	20150428	14752346	True	True
+23	20141016	Leserabe Vampir	23	20141016	15916514	True	True
+29	20141017	Leserabe Fussball	29	20141017	14949875	True	True
+32	20141127	Leserabe Drache	32	20141127	17558938	True	True
+52	20141020	Leserabe Feen	52	20141020	21446149	True	True
+74	20150714	Leserabe Piraten	74	20150714	23981683	True	True
+54	20170104	Erste Buchstaben	54	20170104	36542123	True	True
+33	20150819	Erste Zahlen	33	20150819	29285807	True	True
+38	20141021	Grundschulwoerterbuch Englisch	38	20141021	81000039	True	True
+71	20150610	Lern mit mir - Mathe - Klasse 1	71	20150610	42069024	True	True
+76	20150820	Lern mit mir - Deutsch - Klasse 1	76	20150820	24724840	True	True
+79	20160111	Vorschulwissen	79	20160111	31713170	True	True
+90	20160127	Lern mit mir - Deutsch - Klasse 2	90	20160127	31468773	True	True
+95	20170921	Lern mit mir - Mathe - Klasse 2	95	20170921	33984537	True	True
+97	20170206	Merken und Konzentrieren	97	20170206	21525441	True	True
+110	20180130	Lern_mit_mir-Das_kleine_1x1	110	20180130	13191779	True	True
+123	20180612	Erstes_Englisch	123	20180612	23414126	True	True
+136	20221020	Leselauschabenteuer_Zauberwald	136	20221020	31478069	True	True
+161	20210310	Lern_mit_mir_Deutschland	161	20210310	28754857	True	True
+151	20221209	Leselauschabenteuer_Tiefsee	151	20221209	42979932	True	True
+166	20220913	Leselauschabenteuer_Dino-Stadt	166	20220913	29400525	True	True
+30	20150708	Mein grosses Bilderlexikon	30	20150708	33409437	True	True
+73	20251127	Meine schoensten Kinderlieder	73	20251127	32152732	True	True
+13	20141117	Wimmelbuch	13	20141117	25081598	True	True
+20	20111026	Bilderlexikon Tiere	20	20111026	21108439	True	True
+193	20210527	Mein großer Adventskalender	193	20210527	38852448	True	True
+210	20251111	Meine_schoensten_Englischen_Kinderlieder	210	20251111	40557420	True	True
+231	20220524	WWW_Auf_dem_Bauernhof	231	20220524	49653181	True	True
+227	20220609	WWW_Bei_der_Feuerwehr	227	20220609	35669342	True	True
+228	20220815	WWW_Alles_ueber_den_Koerper	228	20220815	52188877	True	True
+241	20220820	WWW_Wir_entdecken_Pferde_und_Ponys	241	20220820	49433690	True	True
+248	20250813	Suchen_und_Entdecken_Die_Jahreszeiten	248	20250813	15521394	True	True
+219	20250826	Suchen_und_Entdecken-Meine_Welt	219	20250826	14262125	True	True
+209	20220415	Mein_großer_Adventskalender_RL	209	20220415	39359840	True	True
+226	20251203	Mein_Woerter_Bilderbuch_XXL_RL	226	20251203	37701555	True	True
+239	20220729	Meine_schoensten_Lieder_fuer_unterwegs_RL	239	20220729	40014938	True	True
+243	20220726	Die_große_Wimmelreise_der_Tiere_RL	243	20220726	27560147	True	True
+244	20220627	Meine_schoensten_Maerchen_RL	244	20220627	56837988	True	True
+245	20220802	Meine_schoensten_Weihnachtsmaerchen_RL	245	20220802	47441152	True	True
+237	20251125	Meine_schoensten_Kinderlieder_RL	237	20251125	35549036	True	True
+238	20220713	Meine_schoensten_Weihnachtslieder_RL	238	20220713	42253146	True	True
+224	20251127	Mein_Woerter_Bilderbuch_Unser_Zuhause_RL	224	20251127	18399083	True	True
+225	20220524	Mein_Woerter_Bilderbuch_Unterwegs_RL	225	20220524	17903999	True	True
+222	20220721	Mein_Woerter_Bilderbuch_Tiere_RL	222	20220721	18046202	True	True
+223	20211209	Mein_Woerter_Bilderbuch_Kindergarten_RL	223	20211209	18470815	True	True
+205	20220427	Frozen Buch_RL	205	20220427	34583648	True	True
+260	20250826	Suchen_und_Entdecken_Fahrzeuge	260	20250826	31751909	True	True
+261	20230518	Mein_Woerter_Bilderbuch_Baustelle	261	20230518	20066852	True	True
+240	20251111	Meine_schoensten_Englischen_Kinderlieder_RL	240	20251111	40557784	True	True
+242	20230418	WWW_Unser_Wald	242	20230418	65042617	True	True
+257	20240328	WWW_Lexikon_RL	257	20240328	110347152	True	True
+266	20241017	LSW_Buchstaben	266	20241017	33915591	True	True
+250	20230224	LSW_Zahlen_und_Mengen	250	20230224	37801376	True	True
+289	20240411	Mein_Wimmelbuch	289	20240411	31114262	True	True
+274	20230904	WWW_Wir_entdecken_die_Musik	274	20230904	58766986	True	True
+259	20230424	LSW_Konzentration_und_Wahrnehmung	259	20230424	41806282	True	True
+281	20230918	Der_Weltraum	281	20230918	85256431	True	True
+272	20230504	Lern_mit_mir_Deutsch_Klasse_1_RL	272	20230504	25055082	True	True
+271	20150610	Lern_mit_mir_Mathe_Klasse_1_RL	271	20150610	43131804	True	True
+277	20230512	Grundschulwoerterbuch_Englisch_RL	277	20230512	79255402	True	True
+249	20220907	Wir_entdecken_die_Dinosaurier_RL	249	20220907	45060925	True	True
+280	20251120	Weltatlas	280	20251120	146860825	True	True
+287	20240312	LSW_Uhr_und_Zeit	287	20240312	43665941	True	True
+283	20240409	LSW_Englisch	283	20240409	26783456	True	True
+273	20250826	Suchen_und_Entdecken_Meine_Tiere	273	20250826	16534136	True	True
+279	20240229	Darro_Drache_und_die_Sache_mit_dem_Mut	279	20240229	21217266	True	True
+278	20240306	Lenny_Lamm_und_die_Sache_mit_der_Wut	278	20240306	22221256	True	True
+312	20251218	WWW_junior_Dinosaurier	312	20251218	9795513	True	True
+293	20240730	WWW_Wir_erkunden_den_Weltraum	293	20240730	71383129	True	True
+288	20250820	Die_Erde	288	20250820	123071830	True	True
+304	20250430	Mein_erstes_Bildwoerterbuch_DeutschEnglisch	304	20250430	15763478	True	True
+295	20250514	Amelie_Amie_und_die_Sache_mit_der_Vielfalt	295	20250514	20529399	True	True
+307	20250519	Kira_Katze_und_die_Sache_mit_dem_Streit	307	20250519	21063454	True	True
+292	20240515	LSW_LogischesDenken	292	20240515	23409964	True	True
+306	20250509	Abenteuer_Grosswerden_Liv_geht_aufs_Toepfchen	306	20250509	13472402	True	True
+305	20250527	Abenteuer_Grosswerden_Piet_kommt_in_den_Kindergarten	305	20250527	17184296	True	True
+290	20250731	Tiergeraeusche	290	20250731	12546820	True	True
+311	20250703	Bei_der_Polizei	311	20250703	52506617	True	True
+296	20250818	WWW_Tiere_im_Zoo	296	20250818	58861696	True	True
+319	20260617	Iggy_Igel_und_die_Sache_mit_der_Freundschaft	319	20260617	17015807	True	True
+330	20260514	Abenteuer_Grosswerden_Smilla_lernt_ein_gutes_Miteinander	330	20260514	15459331	True	True
+318	20260123	WWW_junior_Bagger	318	20260123	9469252	True	True
+344	20260713	Faszinierende_Fahrzeuge	344	20260713	62964290	True	True
+326	20260707	WWW_Quiz_Insekten	326	20260707	25642138	True	True
+325	20260408	WWW_Quiz_Spezialfahrzeuge	325	20260408	32024466	True	True
+324	20260112	WWW_Quiz_Sport	324	20260112	24143785	True	True
+323	20260112	WWW_Quiz_Unsere_Voegel	323	20260112	23042080	True	True
+313	20260722	Rolf_Zuckowskis_Liederwelt	313	20260722	44352067	True	True
+58	20141021	Expedition Wissen - Musik	58	20141021	40695464	True	True
+42	20141020	Expedition Wissen - Dinosaurier	42	20141020	29446115	True	True
+34	20150114	Expedition Wissen - Aegypten	34	20150114	26198610	True	True
+87	20161219	Expedition Wissen - Weltraum	87	20161219	38805154	True	True
+80	20150722	Star Wars - Episode I-VI	80	20150722	75204564	True	True
+102	20160918	Star Wars - Episode VII	102	20160918	54611052	True	True
+117	20170830	Star Wars - Weg der Jedi	117	20170830	34251861	True	True
+101	20251127	Mein Woerter-Bilderbuch Unser Zuhause	101	20251127	18082024	True	True
+113	20170829	Pocket Wissen - Baustellenfahrzeuge	113	20170829	15001504	True	True
+114	20220525	Pocket Wissen - Dinosaurier	114	20220525	14939874	True	True
+115	20170921	Pocket Wissen - Pferde und Ponys	115	20170921	21247756	True	True
+116	20200506	Pocket Wissen - Wale und Delfine	116	20200506	13733367	True	True
+111	20180502	Meine schönsten Weihnachtslieder	111	20180502	41790341	True	True
+119	20171214	Mein Wörter-Bilderbuch Unterwegs	119	20171214	17581979	True	True
+125	20180518	Pocketwissen_Ballett	125	20180518	20569628	True	True
+128	20180817	Pocketwissen_Feuerwehr	128	20180817	14915811	True	True
+135	20190118	Cars_Buch	135	20190118	32944580	True	True
+143	20180828	CREATE_Schatzsuche_im_Dschungel	143	20180828	30978980	True	True
+142	20180828	CREATE_Die_magische_Insel_der_Tiere	142	20180828	22831495	True	True
+129	20210607	Die verrueckte Weltreise	129	20210607	48080370	True	True
+149	20210105	Mein_Wörter_Bilderbuch_Tiere	149	20210105	17762199	True	True
+152	20190321	Pocketwissen_Koerper	152	20190321	27065400	True	True
+177	20200401	Pocketwissen_Tierkinder	177	20200401	17617645	True	True
+168	20200706	Mein_Wörter_Bilderbuch_Kindergarten	168	20200706	18195394	True	True
+164	20190822	Create_Elfen_brauchen_Abenteuer	164	20190822	39403815	True	True
+145	20221214	Meine_schoensten_Lieder_fuer_unterwegs	145	20221214	39982699	True	True
+138	20180822	CREATE_Sticker_Elfen	138	20180822	4307021	True	True
+139	20180820	CREATE_Sticker_LustigeTiere	139	20180820	3626908	True	True
+140	20180822	CREATE_Sticker_Meerestiere	140	20180822	10547688	True	True
+141	20180823	CREATE_Sticker_Weltall	141	20180823	10717031	True	True
+158	20190527	CREATE_Die_galaktische_WeltraumMission	158	20190527	34932869	True	True
+165	20200401	Die_Eiskoenigin_Buch	165	20200401	34025863	True	True
+163	20190823	Meine_schoensten_Maerchen	163	20190823	55399780	True	True
+203	20251127	Mein_Woerterbilderbuch_XXL	203	20251127	37545148	True	True
+194	20250822	WWW_Lexikon	194	20250822	109952662	True	True
+190	20200708	Die_große_Wimmelreise_der_Tiere	190	20200708	26284043	True	True
+172	20200623	Uhr_und_Zeit	172	20200623	42861990	True	True
+178	20200825	CREATE_Ferien_auf_dem_Reiterhof	178	20200825	26631769	True	True
+184	20200521	CREATE_MSA_Superhelden	184	20200521	28802166	True	True
+208	20210928	Meine_schoensten_Weihnachtsmaerchen	208	20210928	46939847	True	True
+188	20200824	CREATE_MSA_Zauberschule	188	20200824	25261031	True	True
+197	20210224	PocketWissen_TiereImGarten	197	20210224	17284257	True	True
+189	20210225	Logisches Denken	189	20210225	22172449	True	True
+180	20200317	Puzzlekarte	180	20200317	1104776	True	True
+182	20200628	Smarties	182	20200628	10851107	True	True
+53	20170517	Spielfiguren3	53	20170517	178358538	True	True
+53	20170517	Spielfiguren2	53	20170517	184026659	True	True
+53	20170114	Spielfiguren_Dinosaurier	53	20170114	56738645	True	True
+146	20180907	REWE Weihnachtssticker	146	20180907	1747401	True	True
+134	20180926	Rekorde_im_Tierreich-HappyMeal-Edition	134	20180926	7478437	True	True
+299	20240517	Weihnachtsbriefmarke2024	299	20240517	1759229	True	True
+53	20180201	Spielfiguren_AsienAustralien	53	20180201	33091260	True	True
+53	20170110	Spielfiguren_Amerika	53	20170110	44281521	True	True
+183	20200716	Abenteuer_Supermarkt	183	20200716	34671953	True	True

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">tiptoi Loader</string>
+
+    <!-- Connect screen -->
+    <string name="connect_title">Connect the pen</string>
+    <string name="connect_step_on">Plug in the pen and turn it on</string>
+    <string name="connect_step_on_body">Connect the pen to the phone with the USB cable, then switch the pen on.\n\nStill nothing? Check that the cable can carry data and that OTG is switched on in the phone\'s settings.</string>
+    <string name="connect_step_unlock">Unlock the phone</string>
+    <string name="connect_step_unlock_body">The pen is connected. Android shows it once the phone is unlocked, which can take a few seconds.</string>
+    <string name="connect_step_access">Allow access to the pen</string>
+    <string name="connect_step_access_body">On the next screen, tap \"Use this folder\" and then \"Allow\". You only need to do this once.</string>
+    <string name="connect_access_button">Choose the pen</string>
+    <string name="connect_step_done">Done</string>
+
+    <!-- Navigation -->
+    <string name="nav_add">Add books</string>
+    <string name="nav_pen">On the pen</string>
+    <string name="action_unplug">Unplug</string>
+
+    <!-- Add screen -->
+    <string name="search_hint">Search for a book</string>
+    <string name="search_clear">Clear search</string>
+    <string name="free_space">%1$s free on the pen</string>
+    <string name="catalogue_loading">Loading the book list…</string>
+    <string name="catalogue_error">Couldn\'t load the book list</string>
+    <string name="catalogue_error_stale">Couldn\'t update the book list. Showing the saved one.</string>
+    <string name="catalogue_age">Book list from %1$s · pull down to refresh</string>
+    <string name="retry">Try again</string>
+    <string name="add">Add</string>
+    <string name="on_pen">On the pen</string>
+    <string name="result_adding">Adding…</string>
+    <string name="result_waiting">Waiting…</string>
+    <string name="result_paused">Waiting for the pen</string>
+    <string name="result_downloading">Downloading %1$d %%</string>
+    <string name="result_copying">Copying %1$d %%</string>
+    <string name="edition_white">White edition (older)</string>
+    <string name="edition_orange">Orange edition (newer)</string>
+    <string name="no_results">No books found</string>
+    <string name="no_results_body">Try fewer or shorter words, e.g. just \"Wald\".</string>
+
+    <!-- Pen screen -->
+    <string name="pen_reading">Reading the pen…</string>
+    <string name="pen_read_error">Couldn\'t read the pen</string>
+    <string name="pen_space">%1$s free of %2$s</string>
+    <plurals name="pen_count">
+        <item quantity="one">%1$d book</item>
+        <item quantity="other">%1$d books</item>
+    </plurals>
+    <plurals name="pen_updates">
+        <item quantity="one">%1$d book has a newer version</item>
+        <item quantity="other">%1$d books have a newer version</item>
+    </plurals>
+    <string name="pen_updates_body">The old version stays on the pen until the new one has been copied completely.</string>
+    <string name="update_all">Update all</string>
+    <string name="update">Update</string>
+    <string name="pen_empty">No books on the pen yet</string>
+    <string name="pen_section_books">Books</string>
+    <string name="pen_section_other">Other files</string>
+    <string name="pen_section_other_body">These files aren\'t in the book list. The app leaves them alone.</string>
+    <string name="update_confirm_title">Update books?</string>
+    <plurals name="update_confirm_body">
+        <item quantity="one">%1$d book on the pen has a newer version. The old version is replaced once the new one has been copied completely.</item>
+        <item quantity="other">%1$d books on the pen have a newer version. Each old version is replaced once the new one has been copied completely.</item>
+    </plurals>
+    <string name="cancel">Cancel</string>
+    <string name="status_current">Up to date</string>
+    <string name="status_outdated">Newer version available</string>
+    <string name="status_unknown_variant">Unknown variant</string>
+    <string name="status_not_in_catalogue">Not in the book list</string>
+    <string name="status_unreadable">Not a readable tiptoi file</string>
+    <string name="status_with_size">%1$s · %2$s</string>
+    <string name="status_with_size_date">%1$s · %2$s · %3$s</string>
+    <string name="sort_recent">Recently added</string>
+    <string name="sort_size">Largest first</string>
+    <string name="sort_title">By title</string>
+
+    <!-- Transfers -->
+    <string name="queue_copying">Copying %1$s</string>
+    <string name="queue_downloading">Downloading %1$s</string>
+    <string name="queue_position">Book %1$d of %2$d · %3$d %%</string>
+    <string name="queue_paused">Waiting for the pen</string>
+    <string name="queue_paused_body">Plug the pen back in and unlock the phone.</string>
+    <string name="queue_done">All done</string>
+    <string name="queue_done_body">You can unplug the pen now.</string>
+    <plurals name="queue_failed">
+        <item quantity="one">%1$d book could not be copied</item>
+        <item quantity="other">%1$d books could not be copied</item>
+    </plurals>
+    <string name="queue_title">Transfers</string>
+    <string name="queue_clear">Clear finished</string>
+    <string name="queue_cancel_waiting">Cancel waiting books</string>
+    <string name="state_waiting">Waiting</string>
+    <string name="state_paused">Waiting for the pen</string>
+    <string name="state_downloading">Downloading · %1$d %%</string>
+    <string name="state_copying">Copying to the pen · %1$d %%</string>
+    <string name="state_done">On the pen</string>
+    <string name="state_cancelled">Cancelled</string>
+    <string name="failure_download">Couldn\'t download the book. Check the internet connection and try again.</string>
+    <string name="failure_bad_download">The download was damaged. Try again.</string>
+    <string name="failure_no_space">Not enough space on the pen.</string>
+    <string name="failure_pen">Couldn\'t write the book to the pen. Try again.</string>
+    <string name="failure_pen_missing">The pen was unplugged for too long.</string>
+    <string name="failure_other">Something went wrong. Try again.</string>
+    <string name="failure_show_details">Show details</string>
+    <string name="failure_hide_details">Hide details</string>
+
+    <!-- Unplug -->
+    <string name="unplug_busy_title">Books are still being copied</string>
+    <string name="unplug_busy_body">Don\'t unplug the pen while a book is being copied. Wait until all books are copied, or stop after the current book.</string>
+    <string name="unplug_stop">Stop after this book</string>
+    <string name="unplug_keep">Keep copying</string>
+    <string name="unplug_safe_title">Safe to unplug</string>
+    <string name="unplug_safe_body">All books are completely written to the pen. You can unplug it now.\n\nTo also eject it in Android, use \"Eject\" in the storage settings.</string>
+    <string name="unplug_settings">Storage settings</string>
+    <string name="ok">OK</string>
+
+    <!-- Deleting -->
+    <string name="delete_start">Delete books</string>
+    <string name="delete_select_title">Select books</string>
+    <plurals name="delete_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <string name="delete_frees">Frees %1$s</string>
+    <string name="delete_action">Delete</string>
+    <string name="delete_cancel_selection">Stop selecting</string>
+    <string name="delete_select_hint">Tap the books you want to remove from the pen.</string>
+    <string name="delete_long_click">Select</string>
+    <plurals name="delete_confirm_title">
+        <item quantity="one">Delete %1$d book?</item>
+        <item quantity="other">Delete %1$d books?</item>
+    </plurals>
+    <string name="delete_confirm_body">This frees %1$s on the pen. You can add them again from the book list at any time.</string>
+    <plurals name="delete_confirm_more">
+        <item quantity="one">…and %1$d more book</item>
+        <item quantity="other">…and %1$d more books</item>
+    </plurals>
+    <string name="state_selected">Selected</string>
+
+    <!-- Covers and scanning -->
+    <string name="cover_uncertain">Cover may not match exactly</string>
+    <string name="scan_button">Scan a barcode</string>
+    <string name="scan_found_title">Found</string>
+    <string name="scan_found_likely">Probably this one. Check that the cover matches.</string>
+    <string name="scan_not_this">Not this book</string>
+    <string name="scan_learning">Find the scanned book and tap Add. The app will remember it for the next scan.</string>
+    <string name="scan_learning_stop">Don\'t remember</string>
+    <string name="scan_invalid">Couldn\'t read that barcode. Try again.</string>
+    <string name="scan_not_tiptoi">That isn\'t a Ravensburger barcode.</string>
+    <string name="scan_unknown">The app doesn\'t know this barcode yet. Search for the book by its title.</string>
+    <string name="scan_unavailable">Scanning needs Google Play services, which aren\'t available on this phone.</string>
+    <string name="scan_failed">The scanner couldn\'t start. Try again.</string>
+
+    <!-- Messages -->
+    <string name="msg_delete_busy">You can delete books once copying has finished.</string>
+    <plurals name="msg_deleted">
+        <item quantity="one">Deleted %1$d book</item>
+        <item quantity="other">Deleted %1$d books</item>
+    </plurals>
+    <plurals name="msg_delete_failed">
+        <item quantity="one">%1$d book couldn\'t be deleted</item>
+        <item quantity="other">%1$d books couldn\'t be deleted</item>
+    </plurals>
+    <string name="msg_pick_top_folder">Please choose the pen itself (its top folder), not a folder on it.</string>
+    <string name="msg_no_network">Couldn\'t reach the download server for \"%1$s\".</string>
+    <string name="msg_no_space">Not enough space on the pen for \"%1$s\".</string>
+
+    <!-- Notification -->
+    <string name="notification_channel">Copying books</string>
+    <string name="notification_downloading">Downloading…</string>
+    <string name="notification_copying">Copying to the pen…</string>
+    <string name="unofficial_note">Unofficial app. Not affiliated with or endorsed by Ravensburger. tiptoi® is a trademark of Ravensburger.</string>
+</resources>

@@ -1,0 +1,24 @@
+[workspace]
+name = "tiptoi-loader-android"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+openjdk = "21.*"
+python = "3.13.*"
+
+[activation.env]
+# The Android SDK isn't on conda-forge; `pixi run sdk` installs it here (git-ignored).
+ANDROID_HOME = "$PIXI_PROJECT_ROOT/.android-sdk"
+# Some machines (e.g. GitHub's runners) set this to another SDK; Gradle refuses to build when the two differ.
+ANDROID_SDK_ROOT = "$PIXI_PROJECT_ROOT/.android-sdk"
+ANDROID_USER_HOME = "$PIXI_PROJECT_ROOT/.android-sdk/user-home"
+# Keep Gradle's caches inside the project too.
+GRADLE_USER_HOME = "$PIXI_PROJECT_ROOT/.gradle-home"
+# Same as org.gradle.jvmargs in gradle.properties, so the build runs in this one JVM.
+GRADLE_OPTS = "-Xmx1g -XX:MaxMetaspaceSize=448m -XX:+UseSerialGC -XX:ReservedCodeCacheSize=128m -Dfile.encoding=UTF-8"
+
+[tasks]
+sdk = "bash scripts/setup-android-sdk.sh"
+build = { cmd = "./gradlew --no-daemon assembleDebug", depends-on = ["sdk"] }
+test = { cmd = "./gradlew --no-daemon testDebugUnitTest", depends-on = ["sdk"] }

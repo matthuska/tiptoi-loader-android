@@ -1,0 +1,128 @@
+# Manual review of tools/fixtures/id_article.tsv (the matcher's draft), applied by tools/build_articles.py.
+# One row per catalogue file name and article number. decision: sure | likely | reject.
+#   sure:   title and product type clearly agree (cover shown normally, scans accepted)
+#   likely: probably right, e.g. a relaunch that may have its own article number (cover marked as uncertain)
+#   reject: the matcher's guess is wrong; the file is left without an article number
+# Covers were checked on contact sheets (2026-12-10). Rows for files the matcher had no match for add new mappings. A file may have several articles (re-releases).
+file_name	article	decision	note
+# --- matcher status "check" ---
+Das_Geheimnis_der_Logik_Pyramide	00042	sure	
+Unterwegs_in_der_Natur	00043	sure	
+Mitmach-Abenteuer	00044	sure	
+Unsere_Reise_um_die_Welt	00117	sure	
+Unsere_Reise_um_die_Welt	00070	sure	2021 edition of the same game
+Kunterbuntes_Tanz-Theater	00077	sure	
+Dschungel-Olympiade	00849	sure	
+WissenQuizzenDinosaurier	32924	reject	that's the WWW book, not the quiz game
+WissenQuizzenPferde	00754	sure	
+WissenQuizzenPferde	00079	sure	2021 edition
+WissenQuizzenRetterHelfer	00829	sure	
+WissenQuizzenTierkinder	00767	sure	
+WissenQuizzenTierkinder	00082	sure	2021 edition
+WissenQuizzenKoerper	00080	sure	
+WissenQuizzenNaturwunder	49325	reject	that's the WWW quiz, not Wissen & Quizzen
+WissenQuizzenNaturwunder	00083	sure	"Wunder der Natur", cover checked
+Zahlen-Hexe	00098	sure	cover checked
+Zahlen-Hexe_RL	00098	reject	same cover as the older edition; the relaunch has its own article number
+Tief_im_Woerter_Meer	00103	sure	
+Der_verrueckte_Rechen-Zoo	00104	sure	
+Puzzle_Entdecker_Rettungseinsatz_RL	00245	reject	that's the Bluey puzzle
+Puzzle_Entdecker_Bauernhof_RL	00102	reject	cover is a rescue puzzle
+Sicher_durch_den_Strassenverkehr	00173	sure	
+Mein_Zuhause	00196	sure	
+Sprach_Hoernchen	00203	sure	
+Puzzle_Entdecker_Gabbys_Dollhouse	00236	sure	
+Mein_Lieder-Spiel	00237	sure	
+Bluey_Aufraeum_Spass	00239	sure	
+Puzzle Baustelle	00049	sure	
+Rekorde im Tierreich	00194	reject	the 2024 quiz is Quiz_Tierrekorde
+In Deutschland unterwegs	00831	reject	the puzzle is Puzzle_Deutschland
+Puzzle Kinderarzt	00243	reject	cover is the game, not the puzzle
+Puzzle Im Zoo	00051	sure	
+Puzzle Einsatz	00554	sure	
+Dein Koerper und Du	00560	sure	
+Quer durch Europa	32914	reject	different product
+Der hungrige Zahlenroboter	00706	sure	
+Spielfiguren_Reiterhof	65886	reject	figures, not the book
+WissenQuizzenMusik	32923	reject	that's the WWW book
+Spielwelt Verkehrsschule	00173	reject	the 2023 game is Sicher_durch_den_Strassenverkehr
+Der interaktive Globus	00787	sure	
+Puzzle_Deutschland	00831	sure	
+Duell-der-Superquizzer	00833	sure	
+Wir_lernen_die_Uhr	00847	sure	
+WWW Bauernhof	32900	sure	
+WWW Musik	32902	sure	
+WWW Feuerwehr	32905	sure	
+WWW Wald	32907	sure	
+WWW Weltatlas	49309	reject	that's "Bagger"
+WWW Fahrzeuge	32912	sure	
+WWW Pferde und Ponys	32913	sure	
+WWW Zoo	32920	sure	
+WWW_Polizei	32922	sure	
+Alles_ueber_die_Musik	32923	sure	
+WWW_Dinosaurier	32924	sure	
+Erste Zahlen	41801	sure	
+Lern mit mir - Mathe - Klasse 1	41803	sure	
+Lern mit mir - Deutsch - Klasse 1	41804	sure	
+Lern mit mir - Deutsch - Klasse 2	41806	sure	
+Lern mit mir - Mathe - Klasse 2	41807	sure	
+Lern_mit_mir-Das_kleine_1x1	41809	sure	
+Erstes_Englisch	41810	sure	
+Leselauschabenteuer_Dino-Stadt	41814	sure	cover checked
+Wimmelbuch	44567	sure	
+Mein großer Adventskalender	49176	sure	
+Meine_schoensten_Englischen_Kinderlieder	49225	sure	
+Meine_schoensten_Englischen_Kinderlieder_RL	49271	sure	confirmed by a real book's barcode
+WWW_Auf_dem_Bauernhof	49226	sure	
+Suchen_und_Entdecken-Meine_Welt	00112	likely	starter set with pen; the book alone may differ
+Mein_Woerter_Bilderbuch_XXL_RL	49257	sure	
+Meine_schoensten_Lieder_fuer_unterwegs_RL	49258	sure	
+Mein_Woerter_Bilderbuch_Unser_Zuhause_RL	49264	sure	
+Mein_Woerter_Bilderbuch_Unterwegs_RL	49265	sure	
+Mein_Woerter_Bilderbuch_Tiere_RL	49266	sure	
+Mein_Woerter_Bilderbuch_Kindergarten_RL	49267	sure	
+Mein_Woerter_Bilderbuch_Baustelle	49270	sure	
+WWW_Unser_Wald	49272	sure	confirmed by a real book's barcode
+Mein_Wimmelbuch	49279	sure	
+Der_Weltraum	49295	reject	that's WWW_Wir_erkunden_den_Weltraum
+Weltatlas	49287	sure	
+Mein_erstes_Bildwoerterbuch_DeutschEnglisch	49297	sure	
+WWW_Quiz_Spezialfahrzeuge	49312	reject	that's "Insekten & Co."
+WWW_Quiz_Spezialfahrzeuge	49313	sure	"Spezial-Fahrzeuge Quiz"
+WWW_Quiz_Unsere_Voegel	49312	reject	that's "Insekten & Co."
+Star Wars - Episode I-VI	55418	likely	set with episode VII
+Mein Woerter-Bilderbuch Unser Zuhause	55405	sure	
+Mein Wörter-Bilderbuch Unterwegs	55411	sure	
+Pocketwissen_Ballett	55412	sure	cover checked
+Cars_Buch	55414	sure	
+Mein_Wörter_Bilderbuch_Tiere	55419	sure	
+Mein_Wörter_Bilderbuch_Kindergarten	55477	sure	
+Meine_schoensten_Lieder_fuer_unterwegs	55479	sure	
+CREATE_Sticker_Elfen	55478	reject	that's the book CREATE_Elfen_brauchen_Abenteuer
+Uhr_und_Zeit	65885	sure	
+CREATE_MSA_Superhelden	65887	sure	
+CREATE_MSA_Zauberschule	65889	sure	
+Logisches Denken	65892	sure	
+# --- matcher status "none": new mappings ---
+Die_Eiskoenigin_Verdrehtes_Wettlaufspiel	00007	sure	
+Puzzle_Entdecker_Muellabfuhr	00172	sure	DNB title says 00138 but the record is 00172
+Quiz_Tierrekorde	00194	sure	"Quiz Tier-Rekorde"
+Raetselspass_auf_dem_Bauernhof	00125	sure	
+Raetselspass_auf_dem_Bauernhof_RL	00125	reject	same cover as the older edition
+Leselauschabenteuer_Zauberwald	41811	sure	
+Leselauschabenteuer_Zauberwald	49278	likely	2023 edition
+Leselauschabenteuer_Tiefsee	41813	sure	
+Leselauschabenteuer_Tiefsee	49277	likely	2023 edition
+Meine schoensten Kinderlieder	43514	sure	
+Meine_schoensten_Kinderlieder_RL	43514	reject	cover shows the white edition
+WWW_Alles_ueber_den_Koerper	49228	sure	
+Meine schönsten Weihnachtslieder	55410	sure	
+Meine_schoensten_Weihnachtslieder_RL	49263	sure	
+Expedition Wissen - Aegypten	55400	sure	
+Pocketwissen_Feuerwehr	55413	sure	
+Pocketwissen_Koerper	55420	sure	
+Pocketwissen_Tierkinder	55476	sure	
+Die verrueckte Weltreise	55417	sure	
+Mein_Woerterbilderbuch_XXL	65870	sure	
+Grundschulwoerterbuch Englisch	41802	sure	
+Grundschulwoerterbuch_Englisch_RL	49285	sure	

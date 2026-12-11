@@ -1,0 +1,10 @@
+__pycache__/
+*.gme
+.pixi/
+.android-sdk/
+.gradle-home/
+.gradle/
+.kotlin/
+build/
+local.properties
+tools/cache/

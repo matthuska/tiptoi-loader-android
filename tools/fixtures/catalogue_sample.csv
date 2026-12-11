@@ -1,0 +1,42 @@
+CSV file version,Firmware version,Firmware checksum,Firmware download address
+26092403,6GE027,1872396468,https://cdn.ravensburger.de/db/Firmware-Files/de/27/REV12/Update6E.upd
+Items._id,Items._version,Items._url,Items._fileName
+0,v201022.1,https://cdn.ravensburger.de/db/Firmware-Files/de/v201022.1/REV-WLAN-MODUL/OTAUpdate.bin,
+192,20201211,https://cdn.ravensburger.de/db/applications/Puzzle_Entdecker_Bauernhof.gme,Puzzle_Entdecker_Bauernhof
+68,20190920,https://cdn.ravensburger.de/db/applications/WissenQuizzenPferde.gme,WissenQuizzenPferde
+213,20231120,https://cdn.ravensburger.de/db/applications/Puzzle_Entdecker_Rettungseinsatz_RL.gme,Puzzle_Entdecker_Rettungseinsatz_RL
+215,20220829,https://cdn.ravensburger.de/db/applications/Puzzle_Entdecker_Bauernhof_RL.gme,Puzzle_Entdecker_Bauernhof_RL
+300,20241016,https://cdn.ravensburger.de/db/applications/PAW_Patrol_Rettungseinsatz.gme,PAW_Patrol_Rettungseinsatz
+6,20100408,https://cdn.ravensburger.de/db/applications/Englisch-Detektive.gme,Englisch-Detektive
+68,20190920,https://cdn.ravensburger.de/db/applications/WissenQuizzen1.gme,WissenQuizzen1
+3,20141117,https://cdn.ravensburger.de/db/applications/WWW%20Flughafen.gme,WWW Flughafen
+56,20150105,https://cdn.ravensburger.de/db/applications/WWW%20Pferde%20und%20Ponys.gme,WWW Pferde und Ponys
+67,20141022,https://cdn.ravensburger.de/db/applications/WWW%20Komm%20mit%20auf%20die%20Baustelle.gme,WWW Komm mit auf die Baustelle
+121,20190319,https://cdn.ravensburger.de/db/applications/Die_Welt_des_Fussballs.gme,Die_Welt_des_Fussballs
+204,20210529,https://cdn.ravensburger.de/db/applications/WWW_Dinosaurier.gme,WWW_Dinosaurier
+33,20150819,https://cdn.ravensburger.de/db/applications/Erste%20Zahlen.gme,Erste Zahlen
+193,20210527,https://cdn.ravensburger.de/db/applications/Mein%20gro%C3%9Fer%20Adventskalender.gme,Mein großer Adventskalender
+210,20251111,https://cdn.ravensburger.de/db/applications/Meine_schoensten_Englischen_Kinderlieder.gme,Meine_schoensten_Englischen_Kinderlieder
+227,20220609,https://cdn.ravensburger.de/db/applications/WWW_Bei_der_Feuerwehr.gme,WWW_Bei_der_Feuerwehr
+244,20220627,https://cdn.ravensburger.de/db/applications/Meine_schoensten_Maerchen_RL.gme,Meine_schoensten_Maerchen_RL
+245,20220802,https://cdn.ravensburger.de/db/applications/Meine_schoensten_Weihnachtsmaerchen_RL.gme,Meine_schoensten_Weihnachtsmaerchen_RL
+238,20220713,https://cdn.ravensburger.de/db/applications/Meine_schoensten_Weihnachtslieder_RL.gme,Meine_schoensten_Weihnachtslieder_RL
+224,20251127,https://cdn.ravensburger.de/db/applications/Mein_Woerter_Bilderbuch_Unser_Zuhause_RL.gme,Mein_Woerter_Bilderbuch_Unser_Zuhause_RL
+205,20220427,https://cdn.ravensburger.de/db/applications/Frozen%20Buch_RL.gme,Frozen Buch_RL
+240,20251111,https://cdn.ravensburger.de/db/applications/Meine_schoensten_Englischen_Kinderlieder_RL.gme,Meine_schoensten_Englischen_Kinderlieder_RL
+242,20230418,https://cdn.ravensburger.de/db/applications/WWW_Unser_Wald.gme,WWW_Unser_Wald
+266,20241017,https://cdn.ravensburger.de/db/applications/LSW_Buchstaben.gme,LSW_Buchstaben
+283,20240409,https://cdn.ravensburger.de/db/applications/LSW_Englisch.gme,LSW_Englisch
+273,20250826,https://cdn.ravensburger.de/db/applications/Suchen_und_Entdecken_Meine_Tiere.gme,Suchen_und_Entdecken_Meine_Tiere
+279,20240229,https://cdn.ravensburger.de/db/applications/Darro_Drache_und_die_Sache_mit_dem_Mut.gme,Darro_Drache_und_die_Sache_mit_dem_Mut
+312,20251218,https://cdn.ravensburger.de/db/applications/WWW_junior_Dinosaurier.gme,WWW_junior_Dinosaurier
+288,20250820,https://cdn.ravensburger.de/db/applications/Die_Erde.gme,Die_Erde
+311,20250703,https://cdn.ravensburger.de/db/applications/Bei_der_Polizei.gme,Bei_der_Polizei
+101,20251127,https://cdn.ravensburger.de/db/applications/Mein%20Woerter-Bilderbuch%20Unser%20Zuhause.gme,Mein Woerter-Bilderbuch Unser Zuhause
+111,20180502,https://cdn.ravensburger.de/db/applications/Meine%20sch%C3%B6nsten%20Weihnachtslieder.gme,Meine schönsten Weihnachtslieder
+152,20190321,https://cdn.ravensburger.de/db/applications/Pocketwissen_Koerper.gme,Pocketwissen_Koerper
+165,20200401,https://cdn.ravensburger.de/db/applications/Die_Eiskoenigin_Buch.gme,Die_Eiskoenigin_Buch
+163,20190823,https://cdn.ravensburger.de/db/applications/Meine_schoensten_Maerchen.gme,Meine_schoensten_Maerchen
+194,20250822,https://cdn.ravensburger.de/db/applications/WWW_Lexikon.gme,WWW_Lexikon
+208,20210928,https://cdn.ravensburger.de/db/applications/Meine_schoensten_Weihnachtsmaerchen.gme,Meine_schoensten_Weihnachtsmaerchen
+"",,,Ravensburger
