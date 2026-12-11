@@ -7,7 +7,7 @@ base=https://raw.githubusercontent.com/google/material-design-icons/master/symbo
 icons=(
   search close add check check_circle_fill1 schedule download error_fill1 eject usb
   library_add library_add_fill1 stylus stylus_fill1 hard_drive update power_settings_new
-  lock_open folder_open pause_circle cancel_fill1 sort delete barcode_scanner help
+  lock_open folder_open pause_circle cancel_fill1 sort delete barcode_scanner help arrow_back
 )
 for icon in "${icons[@]}"; do
   name=${icon%_fill1}

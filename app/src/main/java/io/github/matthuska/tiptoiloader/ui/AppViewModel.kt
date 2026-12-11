@@ -69,6 +69,26 @@ data class SearchResult(
     val article: ArticleRef?,
 )
 
+/** Which book the detail page shows. */
+sealed interface DetailRef {
+    /** A book from the catalogue, by its file name there. */
+    data class Catalogue(val fileName: String) : DetailRef
+
+    /** A file on the pen that the catalogue doesn't know, by its name on the pen. */
+    data class PenOnly(val name: String) : DetailRef
+}
+
+/** Everything the detail page shows about one book. */
+data class BookDetail(
+    val title: String,
+    /** Null for a file on the pen that the catalogue doesn't know. */
+    val book: Book?,
+    /** The book as it is on the pen; null if it isn't on the pen. */
+    val onPen: PenBook?,
+    /** Whether it can be added, or how far along it is; null if it isn't in the catalogue. */
+    val status: SearchResult?,
+)
+
 /** A scanned code that matched books in the article table. */
 data class ScanMatch(val scan: Articles.Scan.Ravensburger, val books: List<Pair<Book, Confidence>>)
 
@@ -117,6 +137,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val _deleting = MutableStateFlow(false)
     val deleting: StateFlow<Boolean> = _deleting
 
+    /** The book whose detail page is open; null when none is. */
+    private val detailRef = MutableStateFlow<DetailRef?>(null)
+
     /** Books whose size is being checked before they go into the queue. */
     private val adding = MutableStateFlow<Set<String>>(emptySet())
 
@@ -142,6 +165,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 .toList()
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    /** The detail page's book, kept up to date while it's copied or deleted; null when closed. */
+    val detail: StateFlow<BookDetail?> =
+        combine(detailRef, _catalogue, _pen, transfers, combine(adding, _articles, ::Pair)) { ref, cat, pen, queued, (inFlight, table) ->
+            when (ref) {
+                null -> null
+                is DetailRef.Catalogue -> cat.books.firstOrNull { it.item.fileName == ref.fileName }?.let { book ->
+                    val onPen = pen.books.firstOrNull { it.match?.fileName == ref.fileName }
+                    BookDetail(book.title, book, onPen, resultFor(book, onPen != null, queued, inFlight, table))
+                }
+                // Gone once the file is deleted, which closes the page.
+                is DetailRef.PenOnly -> pen.books.firstOrNull { it.file.name == ref.name }?.let { pb ->
+                    BookDetail(Books.title(pb.file.name.removeSuffix(".gme")), null, pb, null)
+                }
+            }
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     init {
         loadCatalogue()
         viewModelScope.launch {
@@ -160,7 +199,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val state = withContext(Dispatchers.IO) { connection.state() }
                 if (state != _penState.value) {
                     _penState.value = state
-                    if (state !is PenState.Ready) _selection.value = null
+                    if (state !is PenState.Ready) {
+                        _selection.value = null
+                        detailRef.value = null
+                    }
                     if (state is PenState.Ready) refreshPen()
                 }
                 delay(1000)
@@ -269,11 +311,30 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** What the Add screen shows for [book] right now (on the pen, being copied, …). */
-    fun statusOf(book: Book): SearchResult {
+    fun statusOf(book: Book): SearchResult = resultFor(
+        book,
+        _pen.value.books.any { it.match?.fileName == book.item.fileName },
+        transfers.value,
+        adding.value,
+        _articles.value,
+    )
+
+    private fun resultFor(book: Book, onPen: Boolean, queued: List<Transfer>, inFlight: Set<String>, table: ArticleTable): SearchResult {
         val name = book.item.fileName
-        val onPen = _pen.value.books.any { it.match?.fileName == name }
-        val transfer = transfers.value.lastOrNull { it.fileName == name && (it.isPending || it.state == TransferState.DONE) }
-        return SearchResult(book, onPen, transfer, name in adding.value, _articles.value.articleFor(name))
+        val transfer = queued.lastOrNull { it.fileName == name && (it.isPending || it.state == TransferState.DONE) }
+        return SearchResult(book, onPen, transfer, name in inFlight, table.articleFor(name))
+    }
+
+    fun openDetail(book: Book) {
+        detailRef.value = DetailRef.Catalogue(book.item.fileName)
+    }
+
+    fun openDetail(pb: PenBook) {
+        detailRef.value = pb.match?.let { DetailRef.Catalogue(it.fileName) } ?: DetailRef.PenOnly(pb.file.name)
+    }
+
+    fun closeDetail() {
+        detailRef.value = null
     }
 
     /** Handles a code from the barcode scanner. */
@@ -363,9 +424,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * Deletes the selected books from the pen. Not while books are being copied: a delete
      * shouldn't race a copy on the same small drive, and freed space is easier to reason about.
      */
-    fun deleteSelected() {
+    fun deleteSelected() = deleteBooks(selectedBooks())
+
+    /** Deletes one book from the pen (from its detail page). */
+    fun deleteFromPen(pb: PenBook) = deleteBooks(listOf(pb))
+
+    private fun deleteBooks(books: List<PenBook>) {
         val ready = _penState.value as? PenState.Ready ?: return
-        val books = selectedBooks()
         if (books.isEmpty()) return
         if (transfers.value.any { it.isPending }) {
             say(R.string.msg_delete_busy)

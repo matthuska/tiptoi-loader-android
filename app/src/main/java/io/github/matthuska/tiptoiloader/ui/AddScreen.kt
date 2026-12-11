@@ -130,6 +130,7 @@ fun AddScreen(vm: AppViewModel, onAdd: (Book) -> Unit, modifier: Modifier = Modi
                         }
                         itemsIndexed(results, key = { _, r -> r.book.item.url }) { index, r ->
                             SegmentedListItem(
+                                onClick = { vm.openDetail(r.book) },
                                 shapes = ListItemDefaults.segmentedShapes(index, results.size),
                                 leadingContent = { BookCover(r.book.title, r.book.edition, r.article) },
                                 supportingContent = { EditionLabel(r.book.edition) },
@@ -175,7 +176,7 @@ private fun startScan(context: android.content.Context, vm: AppViewModel) {
 
 /** What a search result offers: Add, or how far along the book is. */
 @Composable
-private fun ResultAction(r: SearchResult, onAdd: (Book) -> Unit) {
+internal fun ResultAction(r: SearchResult, onAdd: (Book) -> Unit) {
     val t = r.transfer
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     when {

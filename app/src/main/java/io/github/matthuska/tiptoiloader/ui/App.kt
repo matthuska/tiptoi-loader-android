@@ -9,9 +9,11 @@ import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -28,6 +30,7 @@ import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -43,9 +46,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -79,9 +84,16 @@ fun App(vm: AppViewModel = viewModel()) {
     val selection by vm.selection.collectAsStateWithLifecycle()
     val deleting by vm.deleting.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
-    val selecting = ready && destination == Destination.PEN && selection != null
+    val detail by vm.detail.collectAsStateWithLifecycle()
+    val openDetail = detail.takeIf { ready }
+    val selecting = ready && openDetail == null && destination == Destination.PEN && selection != null
 
-    // Back ends selection mode instead of leaving the app.
+    // Opening a book's page hides the search field, so it shouldn't keep the keyboard open.
+    val focusManager = LocalFocusManager.current
+    LaunchedEffect(openDetail != null) { if (openDetail != null) focusManager.clearFocus() }
+
+    // Back closes the detail page or ends selection mode instead of leaving the app.
+    BackHandler(enabled = openDetail != null) { vm.closeDetail() }
     BackHandler(enabled = selecting) { vm.endSelection() }
 
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
@@ -104,7 +116,17 @@ fun App(vm: AppViewModel = viewModel()) {
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            if (selecting) {
+            if (openDetail != null) {
+                TopAppBar(
+                    title = {},
+                    navigationIcon = {
+                        IconButton(onClick = vm::closeDetail) {
+                            Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.detail_back))
+                        }
+                    },
+                    scrollBehavior = scrollBehavior,
+                )
+            } else if (selecting) {
                 SelectionTopBar(
                     selected = vm.selectedBooks(),
                     deleting = deleting,
@@ -143,7 +165,7 @@ fun App(vm: AppViewModel = viewModel()) {
                 if (transfers.isNotEmpty()) {
                     TransferStatusCard(transfers, onOpen = { showTransfers = true }, onUnplug = { showUnplug = true })
                 }
-                if (ready) {
+                if (ready && openDetail == null) {
                     ShortNavigationBar {
                         ShortNavigationBarItem(
                             selected = destination == Destination.ADD,
@@ -177,9 +199,16 @@ fun App(vm: AppViewModel = viewModel()) {
     ) { padding ->
         val modifier = Modifier.padding(padding).consumeWindowInsets(padding).imePadding()
         when (val state = penState) {
-            is PenState.Ready -> when (destination) {
-                Destination.ADD -> AddScreen(vm, onAdd = add, modifier = modifier)
-                Destination.PEN -> PenScreen(vm, modifier)
+            // The detail page covers the list, which stays composed so it keeps its scroll position.
+            is PenState.Ready -> Box(modifier) {
+                val hidden = if (openDetail != null) Modifier.clearAndSetSemantics {} else Modifier
+                when (destination) {
+                    Destination.ADD -> AddScreen(vm, onAdd = add, modifier = hidden)
+                    Destination.PEN -> PenScreen(vm, hidden)
+                }
+                if (openDetail != null) {
+                    Surface(Modifier.fillMaxSize()) { DetailScreen(openDetail, vm, onAdd = add) }
+                }
             }
             else -> ConnectScreen(state, onChoosePen = { vm.pickerIntent()?.let(pickTree::launch) }, modifier = modifier)
         }
@@ -277,7 +306,7 @@ private fun SelectionTopBar(selected: List<PenBook>, deleting: Boolean, onClose:
 
 /** Confirms deleting, naming the books and the space they free. */
 @Composable
-private fun DeleteDialog(books: List<PenBook>, titleOf: (PenBook) -> String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+internal fun DeleteDialog(books: List<PenBook>, titleOf: (PenBook) -> String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val shown = books.take(MAX_NAMED)
     AlertDialog(
