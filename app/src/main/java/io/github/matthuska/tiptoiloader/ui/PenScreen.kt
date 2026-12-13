@@ -51,21 +51,52 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.matthuska.tiptoiloader.R
 import io.github.matthuska.tiptoiloader.core.ArticleRef
+import io.github.matthuska.tiptoiloader.core.ArticleTable
+import io.github.matthuska.tiptoiloader.core.Book
 import io.github.matthuska.tiptoiloader.core.Books
 import io.github.matthuska.tiptoiloader.core.Edition
 import io.github.matthuska.tiptoiloader.core.PenBook
 import io.github.matthuska.tiptoiloader.core.PenFileStatus
 import io.github.matthuska.tiptoiloader.core.PenSort
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PenScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
     val pen by vm.pen.collectAsStateWithLifecycle()
     val selection by vm.selection.collectAsStateWithLifecycle()
     val articles by vm.articles.collectAsStateWithLifecycle()
     val catalogue by vm.catalogue.collectAsStateWithLifecycle()
-    val byFile = remember(catalogue) { catalogue.books.associateBy { it.item.fileName } }
+    PenScreenContent(
+        pen = pen,
+        selection = selection,
+        articles = articles,
+        catalogue = catalogue.books,
+        onRefresh = vm::refreshPen,
+        onToggle = vm::toggleSelected,
+        onStartSelection = { vm.startSelection(it) },
+        onUpdate = vm::update,
+        onUpdateAll = vm::updateAll,
+        onOpen = { vm.openDetail(it) },
+        modifier = modifier,
+    )
+}
+
+/** The pen screen drawn from plain data, so it can also be rendered in screenshot tests. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun PenScreenContent(
+    pen: PenContents,
+    selection: Set<String>?,
+    articles: ArticleTable,
+    catalogue: List<Book>,
+    onRefresh: () -> Unit,
+    onToggle: (String) -> Unit,
+    onStartSelection: (String) -> Unit,
+    onUpdate: (PenBook) -> Unit,
+    onUpdateAll: () -> Unit,
+    onOpen: (PenBook) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val byFile = remember(catalogue) { catalogue.associateBy { it.item.fileName } }
     var confirmUpdate by rememberSaveable { mutableStateOf(false) }
     var sort by rememberSaveable { mutableStateOf(PenSort.RECENT) }
 
@@ -84,7 +115,7 @@ fun PenScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                 iconTint = MaterialTheme.colorScheme.error,
                 title = stringResource(R.string.pen_read_error),
                 body = pen.error,
-                action = { Button(onClick = vm::refreshPen) { Text(stringResource(R.string.retry)) } },
+                action = { Button(onClick = onRefresh) { Text(stringResource(R.string.retry)) } },
                 modifier = modifier,
             )
             return
@@ -132,9 +163,9 @@ fun PenScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                 val book = pb.match?.let { byFile[it.fileName] }
                 PenBookItem(
                     pb, title = book?.title, edition = book?.edition, index = index, count = known.size,
-                    selection = selection, article = pb.match?.let { articles.articleFor(it.fileName) }, onToggle = { vm.toggleSelected(pb.file.name) },
-                    onStartSelection = { vm.startSelection(pb.file.name) }, onUpdate = { vm.update(pb) },
-                    onOpen = { vm.openDetail(pb) },
+                    selection = selection, article = pb.match?.let { articles.articleFor(it.fileName) }, onToggle = { onToggle(pb.file.name) },
+                    onStartSelection = { onStartSelection(pb.file.name) }, onUpdate = { onUpdate(pb) },
+                    onOpen = { onOpen(pb) },
                 )
             }
         }
@@ -146,9 +177,9 @@ fun PenScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             itemsIndexed(other, key = { _, pb -> pb.file.name }) { index, pb ->
                 PenBookItem(
                     pb, title = null, edition = null, index = index, count = other.size,
-                    selection = selection, article = null, onToggle = { vm.toggleSelected(pb.file.name) },
-                    onStartSelection = { vm.startSelection(pb.file.name) }, onUpdate = {},
-                    onOpen = { vm.openDetail(pb) },
+                    selection = selection, article = null, onToggle = { onToggle(pb.file.name) },
+                    onStartSelection = { onStartSelection(pb.file.name) }, onUpdate = {},
+                    onOpen = { onOpen(pb) },
                 )
             }
         }
@@ -161,7 +192,7 @@ fun PenScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             title = { Text(stringResource(R.string.update_confirm_title)) },
             text = { Text(pluralStringResource(R.plurals.update_confirm_body, outdated, outdated)) },
             confirmButton = {
-                TextButton(onClick = { vm.updateAll(); confirmUpdate = false }) { Text(stringResource(R.string.update_all)) }
+                TextButton(onClick = { onUpdateAll(); confirmUpdate = false }) { Text(stringResource(R.string.update_all)) }
             },
             dismissButton = { TextButton(onClick = { confirmUpdate = false }) { Text(stringResource(R.string.cancel)) } },
         )

@@ -17,11 +17,11 @@ import androidx.compose.ui.platform.LocalContext
  * versions get a fixed scheme built around the icon's blue, with orange as the tertiary colour.
  */
 @Composable
-fun AppTheme(content: @Composable () -> Unit) {
+fun AppTheme(dynamicColor: Boolean = true, content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
     val context = LocalContext.current
     val colors = when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         dark -> DarkColors
         else -> LightColors
     }

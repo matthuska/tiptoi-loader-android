@@ -64,7 +64,6 @@ import io.github.matthuska.tiptoiloader.core.Book
 import io.github.matthuska.tiptoiloader.core.Confidence
 import io.github.matthuska.tiptoiloader.transfer.TransferState
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AddScreen(vm: AppViewModel, onAdd: (Book) -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -75,10 +74,45 @@ fun AddScreen(vm: AppViewModel, onAdd: (Book) -> Unit, modifier: Modifier = Modi
     val learning by vm.learning.collectAsStateWithLifecycle()
     val scanMatch by vm.scanMatch.collectAsStateWithLifecycle()
 
+    AddScreenContent(
+        query = query,
+        onQueryChange = { vm.query.value = it },
+        onScan = { startScan(context, vm) },
+        learning = learning != null,
+        onStopLearning = vm::stopLearning,
+        freeBytes = pen.freeBytes,
+        catalogue = catalogue,
+        results = results,
+        onRefresh = { vm.loadCatalogue(force = true) },
+        onOpen = vm::openDetail,
+        onAdd = onAdd,
+        modifier = modifier,
+    )
+    scanMatch?.let { ScanSheet(it, vm, onAdd) }
+}
+
+/** The Add screen drawn from plain data, so it can also be rendered in screenshot tests. */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun AddScreenContent(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onScan: () -> Unit,
+    learning: Boolean,
+    onStopLearning: () -> Unit,
+    freeBytes: Long?,
+    catalogue: CatalogueUi,
+    results: List<SearchResult>,
+    onRefresh: () -> Unit,
+    onOpen: (Book) -> Unit,
+    onAdd: (Book) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
     Column(modifier.fillMaxSize()) {
-        SearchField(query, onQueryChange = { vm.query.value = it }, onScan = { startScan(context, vm) })
-        if (learning != null) LearningBanner(onStop = vm::stopLearning)
-        pen.freeBytes?.let {
+        SearchField(query, onQueryChange = onQueryChange, onScan = onScan)
+        if (learning) LearningBanner(onStop = onStopLearning)
+        freeBytes?.let {
             Row(Modifier.padding(start = 28.dp, end = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     painterResource(R.drawable.ic_hard_drive),
@@ -101,7 +135,7 @@ fun AddScreen(vm: AppViewModel, onAdd: (Book) -> Unit, modifier: Modifier = Modi
                 iconTint = MaterialTheme.colorScheme.error,
                 title = stringResource(R.string.catalogue_error),
                 body = catalogue.error,
-                action = { Button(onClick = { vm.loadCatalogue(force = true) }) { Text(stringResource(R.string.retry)) } },
+                action = { Button(onClick = { onRefresh() }) { Text(stringResource(R.string.retry)) } },
             )
             catalogue.books.isEmpty() -> MessageState(
                 icon = null,
@@ -110,7 +144,7 @@ fun AddScreen(vm: AppViewModel, onAdd: (Book) -> Unit, modifier: Modifier = Modi
             )
             else -> PullToRefreshBox(
                 isRefreshing = catalogue.loading,
-                onRefresh = { vm.loadCatalogue(force = true) },
+                onRefresh = onRefresh,
                 modifier = Modifier.weight(1f),
             ) {
                 if (results.isEmpty()) {
@@ -126,11 +160,11 @@ fun AddScreen(vm: AppViewModel, onAdd: (Book) -> Unit, modifier: Modifier = Modi
                         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
                     ) {
                         if (catalogue.error != null) {
-                            item(key = "error") { StaleBanner(onRetry = { vm.loadCatalogue(force = true) }) }
+                            item(key = "error") { StaleBanner(onRetry = { onRefresh() }) }
                         }
                         itemsIndexed(results, key = { _, r -> r.book.item.url }) { index, r ->
                             SegmentedListItem(
-                                onClick = { vm.openDetail(r.book) },
+                                onClick = { onOpen(r.book) },
                                 shapes = ListItemDefaults.segmentedShapes(index, results.size),
                                 leadingContent = { BookCover(r.book.title, r.book.edition, r.article) },
                                 supportingContent = { EditionLabel(r.book.edition) },
@@ -156,8 +190,6 @@ fun AddScreen(vm: AppViewModel, onAdd: (Book) -> Unit, modifier: Modifier = Modi
             }
         }
     }
-
-    scanMatch?.let { ScanSheet(it, vm, onAdd) }
 }
 
 /** Opens Google's barcode scanner (from Play Services) and hands the result to [vm]. */

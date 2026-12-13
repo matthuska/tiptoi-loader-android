@@ -36,6 +36,24 @@ The build reads the Android SDK from `.android-sdk/` (`ANDROID_HOME` and `ANDROI
 in `pixi.toml`). Keep `GRADLE_OPTS` in `pixi.toml` identical to `org.gradle.jvmargs` in
 `gradle.properties`; otherwise Gradle forks a second JVM and runs out of memory on small machines.
 
+## Screenshots
+
+`app/src/test/.../ui/ScreenshotTest.kt` renders the main screens with sample data, using
+[Roborazzi](https://github.com/takahirom/roborazzi) on Robolectric (no emulator needed). To save the
+images to `docs/screenshots/`:
+
+```
+pixi run ./gradlew recordRoborazziDebug --tests '*ScreenshotTest*'
+```
+
+Record them again when a pull request changes the UI, commit the changed images, and show them in
+the pull request description. In a normal test run the same tests only check that the screens
+render. The screenshots use the app's own colours (phones on Android 12+ follow the wallpaper) and
+letter tiles instead of covers, because the repo doesn't keep Ravensburger's pictures.
+
+To show a new screen or state, give its composable a stateless `…Content` version (like
+`AddScreenContent`) and add a test with sample data.
+
 ## Pull requests and releases
 
 - Work on a branch and open a pull request; changes to the UI include a screenshot.
