@@ -45,6 +45,14 @@ import io.github.matthuska.tiptoiloader.transfer.TransferState
 import io.github.matthuska.tiptoiloader.transfer.TransferWorker
 
 /**
+ * Whether to show [TransferStatusCard]. With the pen connected, whenever there are transfers.
+ * Without it only while some are unfinished (e.g. paused because the pen was unplugged): "All done,
+ * you can unplug the pen" makes no sense when there's no pen.
+ */
+fun showTransferStatus(penReady: Boolean, transfers: List<Transfer>): Boolean =
+    if (penReady) transfers.isNotEmpty() else transfers.any { it.isPending }
+
+/**
  * The transfer status above the navigation bar: what's being copied, or that it's safe to unplug.
  * Tapping it opens the full list.
  */
