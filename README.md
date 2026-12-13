@@ -13,8 +13,7 @@ You search Ravensburger's book list, tap **Add**, and the app downloads each boo
 onto the pen in the background, one at a time. It also shows what's on the pen and updates
 outdated books.
 
-- Plan: [docs/HANDOVER.md](docs/HANDOVER.md)
-- Investigation results and design: [docs/findings.md](docs/findings.md)
+Working on the app itself: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Using the app
 
@@ -25,22 +24,6 @@ outdated books.
 4. Search for a book and tap **Add**. You can keep adding books while earlier ones are copied.
 5. When the bar at the bottom says **All done**, it's safe to unplug the pen. The **Unplug**
    button tells you whether anything is still being copied.
-
-## Building
-
-Everything the build needs is installed inside the project folder; nothing goes system-wide.
-You need [pixi](https://pixi.sh).
-
-```
-pixi run build    # installs the JDK (pixi) and Android SDK (into .android-sdk/), then builds
-pixi run test     # unit tests
-```
-
-The APK ends up in `app/build/outputs/apk/debug/app-debug.apk`.
-
-The build is tuned for a machine with 2 GB of RAM: no Gradle daemon, one worker and one JVM
-(see `gradle.properties`). The first build downloads Gradle and the dependencies and takes a
-while; later builds are faster.
 
 ## Installing on the phone
 
